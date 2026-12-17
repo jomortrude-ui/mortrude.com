@@ -41,6 +41,9 @@ nav a{flex:none;color:var(--ink);opacity:.8}nav a:hover{opacity:1;text-decoratio
 .hero .for blockquote{margin:0}.hero .for figcaption{font-size:13px;font-weight:400;letter-spacing:.01em;color:var(--sub);margin-top:4px}
 .hero .for{font-size:19px;font-weight:600;letter-spacing:.005em;color:var(--link);margin:0 0 18px}
 .hero .lede{margin:22px auto 0}
+.stat .mkt{display:block;margin-top:8px;font-size:13px;line-height:1.3;color:var(--sub);opacity:.8}
+.stat .mkt i{font-style:normal;white-space:nowrap}
+@media(max-width:600px){.stat .mkt{font-size:11.5px;margin-top:5px}.stat .mkt i{display:block}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(48px,6vw,80px)}
 @media(max-width:700px){.stats{gap:10px;margin-top:44px}.stats .stat b{font-size:clamp(24px,7.4vw,36px);white-space:nowrap}.stats .stat span{font-size:13px;line-height:1.3;margin-top:8px}}
 @media(max-width:600px){
@@ -242,9 +245,9 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <h1>Your courses, edited by someone who knows the material.</h1>
 <p class="lede">Flat prices per course, episode and clip, for footage you've already filmed. Every price here is checked against more than 100 published market rates, plotted further down the page.</p>
 <div class="stats">
-<div class="stat"><b>$4,000</b><span>8-hour course, fully edited</span></div>
-<div class="stat"><b>$350</b><span>1-hour video podcast episode</span></div>
-<div class="stat"><b>$40–60</b><span>Vertical clip for social</span></div>
+<div class="stat"><b>$4,000</b><span>8-hour course, fully edited</span><small class="mkt">Market median <i>$4,440</i></small></div>
+<div class="stat"><b>$350</b><span>1-hour video podcast episode</span><small class="mkt">Market median <i>$400</i></small></div>
+<div class="stat"><b>$40–60</b><span>Vertical clip for social</span><small class="mkt">Market median <i>$49</i></small></div>
 </div>
 <div class="rec tile">
 <div class="recl">
