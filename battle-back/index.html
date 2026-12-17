@@ -391,7 +391,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <ul class="safe">
 <li>End it with 30 days' notice, any time</li>
 <li>You own every file</li>
-<li>Never more than 40 hours a month without asking you</li>
+<li>Never more than 80 hours a month without asking you</li>
 <li>You only pay for what you send</li>
 </ul>
 <a class="more" href="#month">See the full month</a>
@@ -487,7 +487,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <div class="tile"><h3>Not tied to revenue</h3><p>Invoices are due whether or not the platform is earning yet.</p></div>
 <div class="tile"><h3>Late payment</h3><p>1.5% a month on any balance more than 14 days past due.</p></div>
 <div class="tile"><h3>Turnaround</h3><p>4 weeks per course and 2 weeks per podcast episode, counted from when the footage arrives.</p></div>
-<div class="tile"><h3>Monthly cap</h3><p>Up to 40 hours of work a month. Anything past that moves to the next month unless we schedule it together.</p></div>
+<div class="tile"><h3>Monthly cap</h3><p>Up to 80 hours of work a month. Anything past that moves to the next month unless we schedule it together.</p></div>
 <div class="tile"><h3>Six-month term</h3><p>The agreement runs 6 months, the same as the launch rate, and we can renew it after.</p></div>
 <div class="tile"><h3>Ending early</h3><p>Either of us can end the agreement with 30 days' notice. Work already delivered is paid in full.</p></div>
 <div class="tile"><h3>Ownership</h3><p>You own the templates and finished files once they're paid for. My editing tools and workflow stay mine, and I may show the work in my portfolio unless you ask me not to.</p></div>
@@ -495,15 +495,15 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 </div>
 <div class="faq">
 <h3 class="c">Questions you might have</h3>
-<details><summary>Why 6 months?</summary><p>It matches the launch rate and gives us enough courses to know whether this works. At the end we decide whether to keep going.</p></details>
-<details><summary>What if we need less some months?</summary><p>Everything is priced per course, episode and clip, so you only pay for what you send. The 40-hour cap is a ceiling, and there is no minimum.</p></details>
-<details><summary>What if the platform hasn't launched yet?</summary><p>Invoices don't depend on revenue, but you control the volume. Send only what you're ready to pay for.</p></details>
-<details><summary>How many revisions are included?</summary><p>One round on every course, episode and clip. More rounds are $75 an hour, and I'll always ask before starting one.</p></details>
-<details><summary>What counts toward the 40 hours?</summary><p>Editing time on everything in this quote. If a month is going to run over, I'll tell you first and we'll decide what moves.</p></details>
-<details><summary>How long does each course take?</summary><p>4 weeks per course and 2 weeks per podcast episode, counted from when the footage arrives.</p></details>
-<details><summary>Can we change the mix from month to month?</summary><p>Yes. Each course, episode and clip is priced on its own, so any month can look different. The sample month above shows how the totals move.</p></details>
-<details><summary>What do the one-time fees cover?</summary><p>$2,000 builds the course graphics and the vertical clip template, and $1,000 builds the podcast show package when that starts. Each is paid once, and you own them once they're paid for.</p></details>
-<details><summary>What if we want to stop?</summary><p>Either of us can end it with 30 days' notice. Work already delivered is paid in full, and the files and templates are yours.</p></details>
+<details><summary>Why 6 months?</summary><p>Six months matches the launch rate, so the 10% discount covers the whole first term. It's also long enough to get several courses through and see how the workflow feels on both sides. At the end we look at what's working and decide together whether to renew.</p></details>
+<details><summary>What if we need less some months?</summary><p>Everything is priced per course, episode and clip, so a light month simply costs less. There's no minimum and no retainer. The 80-hour cap is only a ceiling that keeps my schedule predictable, not something you pay for.</p></details>
+<details><summary>What if the platform hasn't launched yet?</summary><p>Invoices don't depend on revenue, so they're due whether or not the platform is earning yet. You still control the volume, though. Send only what you're ready to pay for, and add more once subscribers come in.</p></details>
+<details><summary>How long does each course take?</summary><p>It depends on the length. Editing takes about 6 hours for every finished hour of lecture, so a 4-hour course is about 24 hours of work, an 8-hour course about 48 and a 12-hour course about 72. The first course takes about 25 hours more, because it includes building the course graphics and the vertical clip template that every later course reuses. Either way, each course is back to you within 4 weeks of the footage arriving.</p></details>
+<details><summary>How many revisions are included?</summary><p>Every course, episode and clip includes one round of revisions. Send your notes in one batch and I'll work through all of them. Anything past that is $75 an hour, and I'll always ask before starting.</p></details>
+<details><summary>What counts toward the 80 hours?</summary><p>Editing time on everything in this quote: courses, clips, podcast episodes and add-ons, plus building the one-time graphics packages. If a month is going to run over, I'll tell you before it happens and we'll decide what moves to the next month.</p></details>
+<details><summary>Can we change the mix from month to month?</summary><p>Yes. Each course, episode and clip is priced on its own, so every month can look different. Try a few combinations in the sample month above to see how the totals move.</p></details>
+<details><summary>What do the one-time fees cover?</summary><p>$2,000 covers designing the course graphics, like chapter cards, name titles and scripture pop-ups, plus the vertical clip template. $1,000 covers the podcast show package, and only once the podcast starts. Each is paid once, and both are yours once they're paid for.</p></details>
+<details><summary>What if we want to stop?</summary><p>Either of us can end the agreement with 30 days' notice, for any reason. Work already delivered is paid in full, and the files and templates you've paid for stay yours.</p></details>
 </div>
 <p class="foot c" style="margin-top:28px">This quote is valid for 30 days.</p>
 </div>
@@ -590,7 +590,7 @@ const draw=()=>{
  sum.querySelector('.sls').innerHTML=lines;
  const T={tot:money(mon),off:'−'+money(mon*.1),net:money(mon*.9),once:once?money(once):'$0'};
  Object.entries(T).forEach(([k,v])=>{const el=sum.querySelector('.sv-'+k);if(first)el.textContent=v;else setTxt(el,v)});
- sum.querySelector('.sv-note').textContent=hrs?`${hrs} finished hours of course video a month.`:'';
+ const eh=hrs*6+(st.setup?25:0);sum.querySelector('.sv-note').textContent=hrs?(eh>80?`The courses alone take about ${eh} editing hours, past the 80-hour monthly cap, so part would move to the next month.`:`The courses take about ${eh} of the 80 editing hours a month.`):'';
  const bb=$('bldBar');if(bb){if(bb.textContent&&bb.textContent!==T.net){bb.textContent=T.net;flip(bb)}else bb.textContent=T.net}
  first=false};
 {const bar=document.querySelector('.bld-bar'),vis={l:false,s:false};const up=()=>bar.classList.toggle('show',vis.l&&!vis.s);
