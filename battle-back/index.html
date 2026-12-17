@@ -370,7 +370,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <ul class="inc">
 <li>Cuts for pacing, mistakes and dead air</li>
 <li>Audio cleanup and level matching</li>
-<li>Chapter cards and name titles</li>
+<li>On-screen chapter cards and name titles</li>
 <li>Scripture and key-term pop-ups</li>
 <li>Proofread captions, including Greek and Hebrew terms</li>
 <li>One round of revisions</li>
@@ -384,7 +384,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <li><b>Sync and organize</b><span>Cameras, audio and slides lined up</span></li>
 <li><b>Cut</b><span>Pacing, mistakes and dead air</span></li>
 <li><b>Sound</b><span>Cleanup and level matching</span></li>
-<li><b>Graphics</b><span>Titles, chapters, scripture pop-ups</span></li>
+<li><b>Graphics</b><span>Chapter cards, name titles, scripture pop-ups</span></li>
 <li><b>Captions</b><span>Proofread, including Greek and Hebrew</span></li>
 <li><b>Review</b><span>Checked against the source, then your revisions</span></li>
 </ol>
@@ -477,7 +477,7 @@ $('plans').innerHTML=[["4-hour course",2200,550],["8-hour course",4000,500],["12
 const menu=[
  {h:"Video podcast",p:"Camera switching, cuts, audio cleanup, graphics, chapter markers, a thumbnail and an audio-only file.",r:[["Episode, about 1 hour, several cameras","$350"],["Audio-only episode","$150"],["Each extra 15 minutes past an hour","$75"],["Show package, one-time","$1,000"]]},
  {h:"Social clips",p:"30 to 90 seconds, vertical, with captions, graphics and one revision.",r:[["Clip, I choose the moment","$60"],["Clip, you give the timestamp","$40"],["Extra format, square or widescreen","$25"],["Vertical template, one-time","$500"]]},
- {h:"Theology add-ons",p:"Work that depends on knowing the material.",r:[["Chapter titles and descriptions, per course","$250"],["Scripture and reference index, per course","$300"],["Show notes with references, per episode","$50"],["Course thumbnail or cover graphic","$75"]]},
+ {h:"Theology add-ons",p:"Work that depends on knowing the material.",r:[["Written chapter list for the course page, per course","$250"],["Scripture and reference index, per course","$300"],["Show notes with references, per episode","$50"],["Course thumbnail or cover graphic","$75"]]},
  {h:"Extras",p:"For anything outside the scope listed above.",r:[["Extra revision round","$75/hr"],["Work outside the listed scope","$75/hr"],["Rush delivery","+30%"]]}
 ];
 $('menu').innerHTML=menu.map(s=>`<div class="tile"><h3>${s.h}</h3><p>${s.p}</p><table><tbody>${s.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`).join('');
