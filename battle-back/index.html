@@ -135,7 +135,7 @@ td+td{text-align:right;white-space:nowrap;padding-left:20px;font-weight:600;font
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot)}
 .key i.lo{background:var(--dotlo)}
 .key i.ln{width:2px;height:14px;border-radius:0;background:var(--blue)}
-.key i.md{width:0;height:14px;border-radius:0;background:none;border-left:1.5px dashed var(--ink);opacity:.55}
+.key i.md{width:2px;height:16px;border-radius:0;background:repeating-linear-gradient(to bottom,var(--ink) 0 3px,transparent 3px 6px);opacity:.55}
 .mk{margin-top:20px}
 .mkh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end}
 @media(max-width:700px){.mkh{grid-template-columns:minmax(0,1fr)}}
@@ -306,11 +306,62 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .cred h3{font-size:19px}
 }
 
-.notes .src{margin:0}
-.notes .src summary{font-size:14px;min-height:44px}
-.notes .src p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.notes .src{margin:0;text-align:center}
+.notes .src summary{display:inline-flex;font-size:13px;font-weight:500;color:var(--sub);min-height:32px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);transition:background .3s,color .3s}
+.notes .src summary::after{border-color:currentColor;opacity:.7}
+.notes .src summary:hover{color:var(--ink)}
+.notes .src[open] summary{color:var(--ink)}
+.notes .src p{margin:16px 0 0;font-size:14px;line-height:1.5;text-align:left;color:var(--sub)}
 @media (prefers-reduced-motion:no-preference){.notes .src[open] p{animation:srcIn .5s cubic-bezier(.16,1,.3,1)}}
 @keyframes srcIn{from{opacity:0;transform:translate3d(0,-6px,0)}to{opacity:1;transform:none}}
+
+/* month builder */
+.bld{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start;margin-top:44px}
+.bld-list{padding:10px 32px 24px}
+.bg{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--sub);padding:22px 0 6px}
+.br{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.bg+.br{border-top:0}
+.bn{min-width:0}
+.bn span{display:block;font-size:16px;line-height:1.3;color:var(--ink)}
+.bn small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+.bn em{font-style:normal}
+.br.on .bn small em{color:var(--link)}
+.sp{display:inline-flex;align-items:center;flex:none;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.sp button{appearance:none;border:0;background:none;width:38px;height:36px;font:inherit;font-size:20px;line-height:1;color:var(--link);cursor:pointer;border-radius:999px;touch-action:manipulation}
+.sp button:disabled{color:var(--sub);opacity:.4;cursor:default}
+.sp output{display:inline-block;min-width:24px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.tg{appearance:none;border:0;flex:none;position:relative;width:51px;height:31px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent);cursor:pointer;padding:0;transition:background .3s cubic-bezier(.16,1,.3,1)}
+.tg i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.tg[aria-checked="true"]{background:#34c759}
+.tg[aria-checked="true"] i{transform:translateX(20px)}
+.bld-reset{appearance:none;border:0;background:none;font:inherit;font-size:15px;color:var(--link);padding:18px 0 0;cursor:pointer}
+.bld-sum{position:sticky;top:76px;padding:28px 28px 26px}
+.bld-sum h3{font-size:21px;margin:0 0 12px}
+.sl{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sub);padding:4px 0}
+.sl b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.sls+.sr{margin-top:10px}
+.sr b{font-variant-numeric:tabular-nums;white-space:nowrap;display:inline-block}
+.sr.off{color:var(--link)}
+.sr.big span{font-weight:600}
+.sr.big b{font-size:28px;font-weight:600;letter-spacing:-.01em}
+.sr.once{color:var(--sub)}
+.sv-note{margin:6px 0 0;font-size:13px;color:var(--sub)}
+.sp output,.sr b{transform-origin:50% 55%}
+@media(max-width:820px){
+.bld{grid-template-columns:minmax(0,1fr);margin-top:28px}
+.bld-list{padding:4px 20px 20px}
+.bld-sum{top:auto;position:relative;padding:22px 20px}
+.bn span{font-size:15px}
+}
+
+.bld-bar{display:none}
+@media(max-width:820px){
+.bld-bar{display:flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;align-items:center;gap:14px;padding:10px 18px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 0 .5px var(--line);color:var(--ink);text-decoration:none;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transform:translate3d(-50%,16px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.bld-bar span{color:var(--sub)}
+.bld-bar b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;display:inline-block}
+.bld-bar.show{opacity:1;pointer-events:auto;transform:translate3d(-50%,0,0)}
+}
 </style>
 </head>
 <body>
@@ -402,10 +453,13 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 
 <section class="band" id="month">
 <div class="w">
-<h2 class="c">A sample month</h2>
-<p class="lede c">To start: one course a month and 3 social clips a week from it. The podcast comes later, so it's priced separately at the bottom. Course length changes month to month, so both lengths are shown.</p>
-<div class="seg" data-c="8" role="group" aria-label="Course length"><button type="button" data-c="8" aria-pressed="true">8-hour course</button><button type="button" data-c="12" aria-pressed="false">12-hour course</button></div>
-<div class="tile month-tile" style="margin-top:44px"><table class="month" data-col="8"><tbody id="monthRows"></tbody></table></div>
+<h2 class="c">Build a sample month</h2>
+<p class="lede c">Add or remove anything and the totals update. It starts on my recommendation: one 8-hour course and 3 clips a week.</p>
+<div class="bld">
+<div class="tile bld-list" id="bldList"></div>
+<div class="tile bld-sum" id="bldSum" aria-live="polite"></div>
+</div>
+<a class="bld-bar" href="#bldSum" aria-hidden="true"><span>Monthly at the launch rate</span><b id="bldBar"></b></a>
 </div>
 </section>
 
@@ -482,24 +536,69 @@ const menu=[
 ];
 $('menu').innerHTML=menu.map(s=>`<div class="tile"><h3>${s.h}</h3><p>${s.p}</p><table><tbody>${s.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`).join('');
 
-const m=[["Course",4000,5400],["12 course clips, 3 a week",720,720]];
-const tot=i=>m.reduce((a,r)=>a+r[i],0),t8=tot(1),t12=tot(2);
-$('monthRows').innerHTML=`<tr class="hd"><td></td><td>8-hour course</td><td>12-hour course</td></tr>`
- +m.map(r=>`<tr><td>${r[0]}</td><td>${money(r[1])}</td><td>${money(r[2])}</td></tr>`).join('')
- +`<tr class="tot"><td>Monthly total</td><td>${money(t8)}</td><td>${money(t12)}</td></tr>`
- +`<tr class="off"><td>Launch rate, 10% off for the first 6 months</td><td>−${money(t8*.1)}</td><td>−${money(t12*.1)}</td></tr>`
- +`<tr class="tot"><td>Monthly total at the launch rate</td><td>${money(t8*.9)}</td><td>${money(t12*.9)}</td></tr>`
- +`<tr class="muted"><td>One-time setup in the first month: course graphics and vertical clip template</td><td>${money(2000)}</td><td>${money(2000)}</td></tr>`
- +`<tr class="later"><td>When the podcast starts: 1 episode and 8 clips a month</td><td>+${money(830)}</td><td>+${money(830)}</td></tr>`
- +`<tr class="later"><td>Podcast show package, one-time</td><td>${money(1000)}</td><td>${money(1000)}</td></tr>`;
-
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const t=document.querySelector('.month');if(t.dataset.col===b.dataset.c)return;
- const from=t.dataset.col==='8'?2:3,to=from===2?3:2,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- t.dataset.col=b.dataset.c;b.parentNode.dataset.c=b.dataset.c;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- if(rm)return;
- let k=0;t.querySelectorAll('tr').forEach(r=>{const a=r.children[from-1],z=r.children[to-1];if(!a||!z||a.textContent===z.textContent)return;
-  let f=z.firstElementChild;if(!f||!f.classList.contains('fl')){z.innerHTML=`<span class="fl">${z.innerHTML}</span>`;f=z.firstElementChild}
-  f.animate([{transform:'perspective(420px) rotateX(-90deg)',opacity:0},{transform:'perspective(420px) rotateX(0deg)',opacity:1}],{duration:680,delay:(k++)*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})});
+const BL=[
+ {g:"Courses"},
+ {k:"c4",n:"4-hour course",p:2200},
+ {k:"c8",n:"8-hour course",p:4000,v:1},
+ {k:"c12",n:"12-hour course",p:5400},
+ {g:"Clips"},
+ {k:"clip",n:"Social clips, I choose the moment",p:60,v:12,step:4,unit:"clip",hint:v=>v?`${v/4} a week`:''},
+ {k:"clipT",n:"Social clips, you give the timestamp",p:40,step:4,unit:"clip",hint:v=>v?`${v/4} a week`:''},
+ {g:"Podcast"},
+ {k:"ep",n:"Video episode, about 1 hour",p:350,unit:"episode"},
+ {k:"au",n:"Audio-only episode",p:150,unit:"episode"},
+ {k:"sn",n:"Show notes with references",p:50,unit:"episode"},
+ {g:"Theology add-ons"},
+ {k:"ch",n:"Written chapter list for the course page",p:250,unit:"course"},
+ {k:"ix",n:"Scripture and reference index",p:300,unit:"course"},
+ {k:"th",n:"Course thumbnail or cover graphic",p:75},
+ {g:"One-time, first month only"},
+ {k:"setup",n:"Course graphics and vertical clip template",p:2000,v:1,once:1,max:1},
+ {k:"show",n:"Podcast show package",p:1000,once:1,max:1}
+];
+const st={};BL.forEach(b=>{if(b.k)st[b.k]=b.v||0});
+const def={...st};
+$('bldList').innerHTML=BL.map(b=>b.g?`<div class="bg">${b.g}</div>`:
+ `<div class="br" data-k="${b.k}"><div class="bn"><span>${b.n}</span><small>${money(b.p)}${b.unit?(/^[aeiou]/.test(b.unit)?' an ':' a ')+b.unit:''}${b.once?' · one-time':''}</small></div>`+
+ (b.max===1?`<button type="button" class="tg" role="switch" aria-label="${b.n}" aria-checked="false"><i></i></button>`:
+ `<div class="sp"><button type="button" class="mn" aria-label="Fewer ${b.n}">−</button><output></output><button type="button" class="pl" aria-label="More ${b.n}">+</button></div>`)+`</div>`).join('')
+ +`<button type="button" class="bld-reset">Reset to my recommendation</button>`;
+const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flip=el=>{if(rm())return;el.animate([{transform:'perspective(420px) rotateX(-90deg)',opacity:0},{transform:'perspective(420px) rotateX(0deg)',opacity:1}],{duration:560,easing:'cubic-bezier(.16,1,.3,1)'})};
+const setTxt=(el,t)=>{if(!el||el.textContent===t)return;el.textContent=t;flip(el)};
+let first=true;
+const draw=()=>{
+ BL.forEach(b=>{if(!b.k)return;const r=document.querySelector(`.br[data-k="${b.k}"]`),v=st[b.k];r.classList.toggle('on',v>0);
+  if(b.max===1)r.querySelector('.tg').setAttribute('aria-checked',v>0);
+  else{const o=r.querySelector('output');const t=String(v);if(first)o.textContent=t;else setTxt(o,t);r.querySelector('.mn').disabled=v<=0;
+   const h=b.hint?b.hint(v):'';let hs=r.querySelector('.bn em');if(h){if(!hs){hs=document.createElement('em');r.querySelector('.bn small').append(hs)}hs.textContent=' · '+h}else if(hs)hs.remove()}});
+ const mon=BL.filter(b=>b.k&&!b.once).reduce((a,b)=>a+b.p*st[b.k],0),once=BL.filter(b=>b.once).reduce((a,b)=>a+b.p*st[b.k],0);
+ const hrs=st.c4*4+st.c8*8+st.c12*12;
+ const lines=BL.filter(b=>b.k&&!b.once&&st[b.k]).map(b=>`<div class="sl"><span>${b.max===1?'':st[b.k]+' × '}${b.n}</span><b>${money(b.p*st[b.k])}</b></div>`).join('')||'<div class="sl empty"><span>Nothing added yet</span></div>';
+ const sum=$('bldSum');
+ if(first||!sum.querySelector('.sv-tot')){sum.innerHTML=`<h3>Your month</h3><div class="sls"></div>
+  <div class="sr"><span>Monthly total</span><b class="sv-tot"></b></div>
+  <div class="sr off"><span>Launch rate, 10% off for 6 months</span><b class="sv-off"></b></div>
+  <div class="sr big"><span>Monthly at the launch rate</span><b class="sv-net"></b></div>
+  <div class="sr once"><span>One-time, first month</span><b class="sv-once"></b></div>
+  <p class="sv-note"></p>`}
+ sum.querySelector('.sls').innerHTML=lines;
+ const T={tot:money(mon),off:'−'+money(mon*.1),net:money(mon*.9),once:once?money(once):'$0'};
+ Object.entries(T).forEach(([k,v])=>{const el=sum.querySelector('.sv-'+k);if(first)el.textContent=v;else setTxt(el,v)});
+ sum.querySelector('.sv-note').textContent=hrs?`${hrs} finished hours of course video a month.`:'';
+ const bb=$('bldBar');if(bb){if(bb.textContent&&bb.textContent!==T.net){bb.textContent=T.net;flip(bb)}else bb.textContent=T.net}
+ first=false};
+{const bar=document.querySelector('.bld-bar'),vis={l:false,s:false};const up=()=>bar.classList.toggle('show',vis.l&&!vis.s);
+ const io2=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id==='bldSum'?'s':'l']=e.isIntersecting});up()},{threshold:0});
+ io2.observe($('bldList'));io2.observe($('bldSum'))}
+document.querySelector('.bld-list').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;
+ if(btn.classList.contains('bld-reset')){Object.assign(st,def);draw();return}
+ const k=btn.closest('.br').dataset.k,b=BL.find(x=>x.k===k),s=b.step||1;
+ if(btn.classList.contains('tg'))st[k]=st[k]?0:1;
+ else if(btn.classList.contains('pl'))st[k]=Math.min(st[k]+s,b.step?40:6);
+ else if(btn.classList.contains('mn'))st[k]=Math.max(st[k]-s,0);
+ draw()});
+draw();
 /* [label, price, professional (1) or budget (0), type, url] */
 const P=1,B=0;
 const markets=[
@@ -573,7 +672,7 @@ const odoPrep=el=>{if(el.dataset.counted)return false;el.dataset.counted=1;const
  el.innerHTML=[...txt].map(c=>{if(!/\d/.test(c))return `<span class="og" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`;
   return `<span class="oc" aria-hidden="true"><span class="os" style="--n:${c};--k:${k++}">${'01234567890123456789'.split('').map((d,x)=>`<i class="${x<+c+10?'u':x>+c+10?'d':'t'}">${d}</i>`).join('')}</span></span>`}).join('');return true};
 const odoGo=el=>{el.classList.add('odo-go');setTimeout(()=>{el.textContent=el.dataset.o;el.removeAttribute('aria-label');el.classList.remove('odo-go')},2400)};
-const groups=['.hero .for','.hero h1','.hero .lede','.stats .stat','.band h2','.band .lede','.rec','.proc','.steps li','.faq','.cta .btn','.about','.plans .tile','.inc li','.menu .tile','.seg','.month-tile','.summary-row .tile','.key','.mk','.notes','.terms .tile'];
+const groups=['.hero .for','.hero h1','.hero .lede','.stats .stat','.band h2','.band .lede','.rec','.proc','.steps li','.faq','.cta .btn','.about','.plans .tile','.inc li','.menu .tile','.bld-list','.bld-sum','.summary-row .tile','.key','.mk','.notes','.terms .tile'];
 const els=new Set();
 groups.forEach(sel=>document.querySelectorAll(sel).forEach(el=>els.add(el)));
 els.forEach(el=>{el.classList.add('rv');const sib=[...el.parentNode.children].filter(c=>c.tagName===el.tagName);
