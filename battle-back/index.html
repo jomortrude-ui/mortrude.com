@@ -523,7 +523,6 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <li><b>Kickoff</b><span>We agree on the look of the graphics</span></li>
 <li><b>First course</b><span>Back within 8 weeks, graphics included</span></li>
 </ol>
-<p class="lede c">Tap one and it opens a text, already written. Send it to me, and add anything you want first.</p>
 <div class="cta">
 <a class="btn pri" data-msg="Hey James, I went through the editing quote and I'm in. Send the contract over when it's ready." href="#">Approved. Let's write the contract.</a>
 <a class="btn sec" data-msg="Hey James, I went through the editing quote. Before we move forward I have a few questions:" href="#">I have a few questions</a>
@@ -670,7 +669,7 @@ const ro=new ResizeObserver(place);ro.observe(host);
 <script>
 (()=>{
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-document.querySelectorAll('.cta .btn').forEach(a=>{a.href='sms:'+(ios?'&':'?')+'body='+encodeURIComponent(a.dataset.msg)});
+const to=atob('KzE4NjMyMDc2MDA2');document.querySelectorAll('.cta .btn').forEach(a=>{a.href='sms:'+to+(ios?'&':'?')+'body='+encodeURIComponent(a.dataset.msg)});
 })();
 </script>
 <script>
