@@ -547,8 +547,8 @@ const BL=[
  {k:"c8",n:"8-hour course",p:4000,v:1},
  {k:"c12",n:"12-hour course",p:5400},
  {g:"Clips"},
- {k:"clip",n:"Social clips, I choose the moment",p:60,v:12,step:4,unit:"clip",hint:v=>v?`${v/4} a week`:''},
- {k:"clipT",n:"Social clips, you give the timestamp",p:40,step:4,unit:"clip",hint:v=>v?`${v/4} a week`:''},
+ {k:"clip",n:"Social clips, I choose the moment",p:60,v:12,unit:"clip",hint:v=>v&&v%4===0?`${v/4} a week`:''},
+ {k:"clipT",n:"Social clips, you give the timestamp",p:40,unit:"clip",hint:v=>v&&v%4===0?`${v/4} a week`:''},
  {g:"Podcast"},
  {k:"ep",n:"Video episode, about 1 hour",p:350,unit:"episode"},
  {k:"au",n:"Audio-only episode",p:150,unit:"episode"},
@@ -600,7 +600,7 @@ document.querySelector('.bld-list').addEventListener('click',e=>{const btn=e.tar
  if(btn.classList.contains('bld-reset')){Object.assign(st,def);draw();return}
  const k=btn.closest('.br').dataset.k,b=BL.find(x=>x.k===k),s=b.step||1;
  if(btn.classList.contains('tg'))st[k]=st[k]?0:1;
- else if(btn.classList.contains('pl'))st[k]=Math.min(st[k]+s,b.step?40:6);
+ else if(btn.classList.contains('pl'))st[k]=Math.min(st[k]+s,b.unit==='clip'?40:6);
  else if(btn.classList.contains('mn'))st[k]=Math.max(st[k]-s,0);
  draw()});
 draw();
