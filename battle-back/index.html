@@ -214,7 +214,8 @@ details[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 .steps{grid-template-columns:repeat(4,minmax(0,1fr));margin:36px auto 40px;max-width:900px}
 @media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.steps,.proc ol{grid-template-columns:minmax(0,1fr)}}
-.faq{max-width:720px;margin:56px auto 0}
+.faq{max-width:720px;margin:104px auto 0}
+@media(max-width:600px){.faq{margin-top:80px}}
 .faq h3{font-size:24px;margin-bottom:10px}
 .faq details{border-top:1px solid var(--line);margin:0}
 .faq details:last-of-type{border-bottom:1px solid var(--line)}
@@ -499,6 +500,10 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <details><summary>What if the platform hasn't launched yet?</summary><p>Invoices don't depend on revenue, but you control the volume. Send only what you're ready to pay for.</p></details>
 <details><summary>How many revisions are included?</summary><p>One round on every course, episode and clip. More rounds are $75 an hour, and I'll always ask before starting one.</p></details>
 <details><summary>What counts toward the 40 hours?</summary><p>Editing time on everything in this quote. If a month is going to run over, I'll tell you first and we'll decide what moves.</p></details>
+<details><summary>How long does each course take?</summary><p>4 weeks per course and 2 weeks per podcast episode, counted from when the footage arrives.</p></details>
+<details><summary>Can we change the mix from month to month?</summary><p>Yes. Each course, episode and clip is priced on its own, so any month can look different. The sample month above shows how the totals move.</p></details>
+<details><summary>What do the one-time fees cover?</summary><p>$2,000 builds the course graphics and the vertical clip template, and $1,000 builds the podcast show package when that starts. Each is paid once, and you own them once they're paid for.</p></details>
+<details><summary>What if we want to stop?</summary><p>Either of us can end it with 30 days' notice. Work already delivered is paid in full, and the files and templates are yours.</p></details>
 </div>
 <p class="foot c" style="margin-top:28px">This quote is valid for 30 days.</p>
 </div>
@@ -672,7 +677,7 @@ const odoPrep=el=>{if(el.dataset.counted)return false;el.dataset.counted=1;const
  el.innerHTML=[...txt].map(c=>{if(!/\d/.test(c))return `<span class="og" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`;
   return `<span class="oc" aria-hidden="true"><span class="os" style="--n:${c};--k:${k++}">${'01234567890123456789'.split('').map((d,x)=>`<i class="${x<+c+10?'u':x>+c+10?'d':'t'}">${d}</i>`).join('')}</span></span>`}).join('');return true};
 const odoGo=el=>{el.classList.add('odo-go');setTimeout(()=>{el.textContent=el.dataset.o;el.removeAttribute('aria-label');el.classList.remove('odo-go')},2400)};
-const groups=['.hero .for','.hero h1','.hero .lede','.stats .stat','.band h2','.band .lede','.rec','.proc','.steps li','.faq','.cta .btn','.about','.plans .tile','.inc li','.menu .tile','.bld-list','.bld-sum','.summary-row .tile','.key','.mk','.notes','.terms .tile'];
+const groups=['.hero .for','.hero h1','.hero .lede','.stats .stat','.band h2','.band .lede','.rec','.proc','.steps li','.faq h3','.faq details','.cta .btn','.about','.plans .tile','.inc li','.menu .tile','.bld-list','.bld-sum','.summary-row .tile','.key','.mk','.notes','.terms .tile'];
 const els=new Set();
 groups.forEach(sel=>document.querySelectorAll(sel).forEach(el=>els.add(el)));
 els.forEach(el=>{el.classList.add('rv');const sib=[...el.parentNode.children].filter(c=>c.tagName===el.tagName);
