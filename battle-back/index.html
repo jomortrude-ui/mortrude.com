@@ -181,7 +181,7 @@ details[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 <section class="band" id="courses">
 <div class="w">
 <h2 class="c">Courses</h2>
-<p class="lede c">One flat price per course. Longer courses cost less per hour.</p>
+<p class="lede c">One flat price per course. Longer courses cost less per hour. As a founding partner, you get 10% off everything for the first 6 months.</p>
 <div class="plans" id="plans"></div>
 <ul class="inc">
 <li>Cuts for pacing, mistakes and dead air</li>
@@ -249,7 +249,7 @@ details[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 const $=id=>document.getElementById(id);
 const money=v=>'$'+(v<10&&v%1?v.toFixed(2):Math.round(v).toLocaleString('en-US'));
 
-$('plans').innerHTML=[["4-hour course",2200,550],["8-hour course",4000,500],["12-hour course",5400,450]].map(p=>`<div class="plan tile"><h3>${p[0]}</h3><div class="price">${money(p[1])}</div><div class="per">${money(p[2])} per finished hour</div><div class="disc">${money(p[1]*.9)} as a founding partner</div></div>`).join('');
+$('plans').innerHTML=[["4-hour course",2200,550],["8-hour course",4000,500],["12-hour course",5400,450]].map(p=>`<div class="plan tile"><h3>${p[0]}</h3><div class="price">${money(p[1])}</div><div class="per">${money(p[2])} per finished hour</div><div class="disc">${money(p[1]*.9)} as a founding partner, 10% off</div></div>`).join('');
 
 const menu=[
  {h:"Video podcast",p:"Camera switching, cuts, audio cleanup, graphics, chapter markers, a thumbnail and an audio-only file.",r:[["Episode, about 1 hour, several cameras","$350"],["Audio-only episode","$150"],["Each extra 15 minutes past an hour","$75"],["Show package, one-time","$1,000"]]},
@@ -264,7 +264,7 @@ const tot=i=>m.reduce((a,r)=>a+r[i],0),t8=tot(1),t12=tot(2);
 $('monthRows').innerHTML=`<tr class="hd"><td></td><td>8-hour course</td><td>12-hour course</td></tr>`
  +m.map(r=>`<tr><td>${r[0]}</td><td>${money(r[1])}</td><td>${money(r[2])}</td></tr>`).join('')
  +`<tr class="tot"><td>Monthly total</td><td>${money(t8)}</td><td>${money(t12)}</td></tr>`
- +`<tr class="off"><td>Founding-partner discount, first 6 months</td><td>−${money(t8*.1)}</td><td>−${money(t12*.1)}</td></tr>`
+ +`<tr class="off"><td>Founding-partner discount, 10% off for the first 6 months</td><td>−${money(t8*.1)}</td><td>−${money(t12*.1)}</td></tr>`
  +`<tr class="tot"><td>Monthly total as a founding partner</td><td>${money(t8*.9)}</td><td>${money(t12*.9)}</td></tr>`
  +`<tr class="muted"><td>One-time setup in the first month: course, podcast and vertical templates</td><td>${money(3000)}</td><td>${money(3000)}</td></tr>`;
 
