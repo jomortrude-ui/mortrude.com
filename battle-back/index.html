@@ -259,6 +259,28 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .stats .stat .mkt{grid-column:1;grid-row:2;margin-top:3px;font-size:13px;opacity:1}
 .stats .stat .mkt i{display:inline}
 }
+
+/* 3D */
+.fl{display:inline-block;transform-origin:50% 55%}
+@media (prefers-reduced-motion:no-preference){
+.tile.rv,.stats .stat.rv,.stats.rv,.rec.rv,.mk.rv{transform:perspective(1200px) rotateX(9deg) translate3d(0,30px,0);transform-origin:50% 100%}
+.tile.rv.in,.stats .stat.rv.in,.rec.rv.in,.mk.rv.in{transform:none}
+.tilt{position:relative}
+.tilt.done,.stats.tilt{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity 1.1s cubic-bezier(.16,1,.3,1),translate .7s cubic-bezier(.16,1,.3,1),box-shadow .7s cubic-bezier(.16,1,.3,1);}
+.tilt.tilting{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%);opacity:0;transition:opacity .6s cubic-bezier(.16,1,.3,1);mix-blend-mode:soft-light}
+.tilt.tilting::after{opacity:1}
+}
+
+/* odometer: soft gradient window + motion blur */
+.oc,.og,.os,.os i{margin:0!important;padding:0!important;font-size:inherit!important;color:inherit!important;letter-spacing:inherit!important;font-weight:inherit!important}
+.og{display:inline-block!important;height:1em;line-height:1em!important;vertical-align:top}
+.oc{display:inline-block!important;vertical-align:top;height:1em;line-height:1em!important;overflow:hidden;padding:.42em 0!important;margin:-.42em 0!important;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 34%,#000 66%,transparent 100%);box-sizing:content-box}
+.os{display:block!important;transform:translate3d(0,0,0);transition:transform 1.5s cubic-bezier(.16,1,.3,1) calc(var(--k,0)*55ms)}
+.os i{display:block!important;height:1em;line-height:1em!important;font-style:normal}
+.odo-go .os{transform:translate3d(0,calc((var(--n) + 10) * -1em),0);animation:odoBlur 1.5s cubic-bezier(.16,1,.3,1) calc(var(--k,0)*55ms) both}
+@keyframes odoBlur{0%{filter:blur(0)}18%{filter:blur(1.6px)}60%{filter:blur(.4px)}100%{filter:blur(0)}}
 </style>
 </head>
 <body>
@@ -440,11 +462,9 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const t=docum
  const from=t.dataset.col==='8'?2:3,to=from===2?3:2,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  t.dataset.col=b.dataset.c;b.parentNode.dataset.c=b.dataset.c;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  if(rm)return;
- t.querySelectorAll('tr').forEach(r=>{const a=r.children[from-1],z=r.children[to-1];if(!a||!z)return;
-  const fv=+(a.textContent.match(/[\d,]+/)||['0'])[0].replace(/,/g,''),orig=z.textContent,tv=+(orig.match(/[\d,]+/)||['0'])[0].replace(/,/g,'');
-  if(fv===tv||!tv)return;const t0=performance.now(),dur=700;
-  const st=now=>{const k=Math.min((now-t0)/dur,1),e=k===1?1:1-Math.pow(2,-10*k);z.textContent=orig.replace(/[\d,]+/,Math.round(fv+(tv-fv)*e).toLocaleString('en-US'));if(k<1)requestAnimationFrame(st);else z.textContent=orig};
-  requestAnimationFrame(st)})});
+ let k=0;t.querySelectorAll('tr').forEach(r=>{const a=r.children[from-1],z=r.children[to-1];if(!a||!z||a.textContent===z.textContent)return;
+  let f=z.firstElementChild;if(!f||!f.classList.contains('fl')){z.innerHTML=`<span class="fl">${z.innerHTML}</span>`;f=z.firstElementChild}
+  f.animate([{transform:'perspective(420px) rotateX(-90deg)',opacity:0},{transform:'perspective(420px) rotateX(0deg)',opacity:1}],{duration:680,delay:(k++)*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})});
 /* [label, price, professional (1) or budget (0), type, url] */
 const P=1,B=0;
 const markets=[
@@ -513,12 +533,11 @@ document.querySelectorAll('.cta .btn').forEach(a=>{a.href='sms:'+(ios?'&':'?')+'
 (()=>{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const fmt=n=>n.toLocaleString('en-US');
-const count=el=>{if(el.dataset.counted)return;el.dataset.counted=1;const orig=el.textContent,nums=orig.match(/\d[\d,]*/g);if(!nums)return;
- const vals=nums.map(n=>+n.replace(/,/g,'')),t0=performance.now(),dur=1800;
- const step=now=>{const t=Math.min((now-t0)/dur,1),e=t===1?1:1-Math.pow(2,-10*t);let i=0;
-  el.textContent=orig.replace(/\d[\d,]*/g,()=>fmt(Math.round(vals[i++]*e)));
-  if(t<1)requestAnimationFrame(step);else el.textContent=orig};
- requestAnimationFrame(step)};
+const odoPrep=el=>{if(el.dataset.counted)return false;el.dataset.counted=1;const txt=el.textContent;if(!/\d/.test(txt))return false;
+ el.dataset.o=txt;el.setAttribute('aria-label',txt);let k=0;
+ el.innerHTML=[...txt].map(c=>{if(!/\d/.test(c))return `<span class="og" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`;
+  return `<span class="oc" aria-hidden="true"><span class="os" style="--n:${c};--k:${k++}">${'01234567890123456789'.split('').map(d=>`<i>${d}</i>`).join('')}</span></span>`}).join('');return true};
+const odoGo=el=>{el.classList.add('odo-go');setTimeout(()=>{el.textContent=el.dataset.o;el.removeAttribute('aria-label');el.classList.remove('odo-go')},2400)};
 const groups=['.hero .for','.hero h1','.hero .lede','.stats .stat','.band h2','.band .lede','.rec','.proc','.steps li','.faq','.cta .btn','.creds .tile','.plans .tile','.inc li','.menu .tile','.seg','.month-tile','.summary-row .tile','.key','.mk','.notes','.terms .tile'];
 const els=new Set();
 groups.forEach(sel=>document.querySelectorAll(sel).forEach(el=>els.add(el)));
@@ -529,8 +548,16 @@ document.querySelectorAll('.stats .stat').forEach((el,i)=>el.style.setProperty('
 const countSel='.stat b,.plan .price,.summary-row b,.verdict b,.recp b';
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);requestAnimationFrame(()=>el.classList.add('in'));setTimeout(()=>el.classList.add('done'),2600);
  const d=parseFloat(getComputedStyle(el).getPropertyValue('--d'))||0;
- el.querySelectorAll(countSel).forEach(b=>{if(b.dataset.counted)return;const z=b.textContent.replace(/\d[\d,]*/g,'0');const o=b.textContent;b.textContent=z;b.dataset.o=o;setTimeout(()=>{b.textContent=o;count(b)},d)})}),{rootMargin:'0px 0px -6% 0px',threshold:.01});
+ el.querySelectorAll(countSel).forEach(b=>{if(odoPrep(b))setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>odoGo(b))),d+80)})}),{rootMargin:'0px 0px -6% 0px',threshold:.01});
 els.forEach(el=>io.observe(el));
+const tiltSel=matchMedia('(max-width:600px)').matches?'.stats,.plans .tile,.rec':'.stats .stat,.plans .tile,.rec';
+document.querySelectorAll(tiltSel).forEach(el=>{el.classList.add('tilt');const max=el.classList.contains('rec')?3:5;
+ const set=(e)=>{if(el.classList.contains('rv')&&!el.classList.contains('done'))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.transform=`perspective(1000px) rotateX(${((.5-y)*max).toFixed(2)}deg) rotateY(${((x-.5)*max).toFixed(2)}deg) scale(1.01)`;el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');el.classList.add('tilting')};
+ const off=()=>{el.style.transform='';el.classList.remove('tilting')};
+ el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')set(e)});
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')set(e)});
+ ['pointerleave','pointerup','pointercancel'].forEach(t=>el.addEventListener(t,off))});
 })();
 </script>
 </body>
